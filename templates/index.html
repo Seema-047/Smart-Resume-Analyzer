@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Smart Resume Analyzer</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <main>
+        <section class="page-header">
+            <div>
+                <div class="brand-badge">AI Resume Review</div>
+                <h1>Smart Resume Analyzer</h1>
+                <p class="hero">Upload a resume to receive an ATS-style score, role-based keyword feedback, and
+                    practical
+                    improvement suggestions.</p>
+            </div>
+            <div class="hero-badge">Career-ready insights</div>
+        </section>
+
+        {% if error %}
+        <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <section class="card">
+            <form action="/analyze" method="post" enctype="multipart/form-data">
+                <label for="resume">Upload resume (PDF, DOCX or TXT):</label>
+                <input type="file" name="resume" id="resume" accept=".pdf,.docx,.txt" required>
+
+                <label for="role">Target role:</label>
+                <select name="role" id="role">
+                    <option value="General">General</option>
+                    <option value="Data Analyst">Data Analyst</option>
+                    <option value="Web Developer">Web Developer</option>
+                    <option value="AI Engineer">AI Engineer</option>
+                    <option value="Cloud Engineer">Cloud Engineer</option>
+                </select>
+
+                <button type="submit">Analyze Resume</button>
+            </form>
+        </section>
+
+        <section class="notes">
+            <p>Tip: Use a recent resume and mention measurable achievements so the analyzer can give stronger guidance.
+            </p>
+        </section>
+    </main>
+</body>
+
+</html>
