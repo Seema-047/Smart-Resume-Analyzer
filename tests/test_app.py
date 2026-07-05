@@ -4,6 +4,7 @@ import unittest
 
 from app import analyze_resume_text, score_resume_text
 from utils.parser import extract_text_from_file
+from utils.db import get_recent_analyses, init_db, save_analysis
 
 
 class ResumeAnalyzerTests(unittest.TestCase):
@@ -37,6 +38,19 @@ class ResumeAnalyzerTests(unittest.TestCase):
         self.assertLessEqual(analysis['ats_score'], 100)
         self.assertTrue(isinstance(analysis['missing_skills'], list))
         self.assertTrue(isinstance(analysis['suggestions'], list))
+
+    def test_database_can_store_and_fetch_analysis(self):
+        init_db()
+        save_analysis(
+            filename='sample.pdf',
+            role='Web Developer',
+            score=88,
+            ats_score=85,
+            feedback='Great job',
+            extracted_text='Python, React, Flask',
+        )
+        history = get_recent_analyses(limit=5)
+        self.assertTrue(any(entry['filename'] == 'sample.pdf' for entry in history))
 
 
 if __name__ == '__main__':

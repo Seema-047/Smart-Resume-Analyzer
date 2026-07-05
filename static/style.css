@@ -168,6 +168,15 @@ button:hover {
     font-size: 0.95rem;
 }
 
+.history-card ul {
+    padding-left: 18px;
+    color: #334155;
+}
+
+.history-card li {
+    margin-bottom: 8px;
+}
+
 .secondary-link {
     color: #2563eb;
     text-decoration: none;

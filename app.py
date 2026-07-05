@@ -3,6 +3,7 @@ import re
 from dotenv import load_dotenv
 from flask import Flask, request, render_template, redirect, url_for
 from werkzeug.utils import secure_filename
+from utils.db import get_recent_analyses, init_db, save_analysis
 from utils.parser import extract_text_from_file
 
 # load environment variables from .env if present
@@ -11,6 +12,7 @@ load_dotenv()
 app = Flask(__name__)
 app.config['UPLOAD_FOLDER'] = os.path.join(os.path.dirname(__file__), 'uploads')
 os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
+init_db()
 
 ALLOWED_EXT = {'pdf', 'docx', 'txt'}
 ROLE_KEYWORDS = {
@@ -28,7 +30,8 @@ def allowed_file(filename):
 
 @app.route('/')
 def index():
-    return render_template('index.html')
+    history = get_recent_analyses(limit=8)
+    return render_template('index.html', history=history)
 
 
 @app.route('/analyze', methods=['POST'])
@@ -45,6 +48,14 @@ def analyze():
     role = request.form.get('role', 'General')
     analysis = analyze_resume_text(text, role=role)
     feedback = get_ai_feedback(text, role=role)
+    save_analysis(
+        filename=filename,
+        role=role,
+        score=analysis['score'],
+        ats_score=analysis['ats_score'],
+        feedback=feedback,
+        extracted_text=text,
+    )
     return render_template(
         'result.html',
         feedback=feedback,

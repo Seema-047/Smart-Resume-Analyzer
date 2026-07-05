@@ -47,6 +47,18 @@
             <p>Tip: Use a recent resume and mention measurable achievements so the analyzer can give stronger guidance.
             </p>
         </section>
+
+        {% if history %}
+        <section class="card history-card">
+            <h2>Recent analyses</h2>
+            <ul>
+                {% for item in history %}
+                <li><strong>{{ item.filename }}</strong> — {{ item.role }} · Score {{ item.score }}/100 · {{
+                    item.created_at[:10] }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
     </main>
 </body>
 
